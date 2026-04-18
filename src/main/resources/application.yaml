@@ -1,0 +1,74 @@
+#spring:
+#  # 数据源配置（PostgreSQL）
+#  datasource:
+#    driver-class-name: org.postgresql.Driver
+#    url: jdbc:postgresql://localhost:5432/homework_db # 替换为你的数据库名
+#    username: postgres # 替换为你的数据库用户名
+#    password: syh041124 # 替换为你的数据库密码
+#
+#  # Redis 配置（课程要求）
+#  data:
+#    redis:
+#      host: 127.0.0.1
+#      port: 6379
+#      database: 0
+#      timeout: 3000ms
+#      lettuce:
+#        pool:
+#          max-active: 8
+#          max-idle: 8
+#          min-idle: 0
+#
+## MyBatis-Plus 配置
+#mybatis-plus:
+#  configuration:
+#    map-underscore-to-camel-case: true # 下划线转驼峰
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印SQL日志（方便调试）
+#  mapper-locations: classpath:mapper/*.xml # 若使用XML mapper，指定路径
+#
+
+
+spring:
+  # 数据源配置（PostgreSQL）
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    # 关键：添加 loggerLevel=DEBUG 让PostgreSQL驱动打印SQL细节
+    url: jdbc:postgresql://localhost:5432/homework_db?loggerLevel=DEBUG&loggerFile=System.out
+    username: postgres
+    password: syh041124
+
+  # Redis 配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+# MyBatis 基础配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 强制打印SQL到控制台
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 下划线转驼峰
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印SQL日志
+  mapper-locations: classpath:mapper/*.xml # 若有XML mapper需保留
+
+# 关键：logging 配置要和 spring/mybatis-plus 同级，不能嵌套！
+logging:
+  level:
+    org.postgresql: DEBUG # PostgreSQL驱动DEBUG（打印SQL执行）
+    org.springframework.jdbc: DEBUG # Spring JDBC交互日志
+    com.example.demo.mapper: DEBUG # Mapper层DEBUG（MyBatis打印SQL）
+    com.example.demo.controller: INFO # 业务层保留INFO
+    com.example.demo.service: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
