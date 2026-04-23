@@ -32,7 +32,6 @@ spring:
   # 数据源配置（PostgreSQL）
   datasource:
     driver-class-name: org.postgresql.Driver
-    # 关键：添加 loggerLevel=DEBUG 让PostgreSQL驱动打印SQL细节
     url: jdbc:postgresql://localhost:5432/homework_db?loggerLevel=DEBUG&loggerFile=System.out
     username: postgres
     password: syh041124
@@ -50,25 +49,31 @@ spring:
           max-idle: 8
           min-idle: 0
 
+  # ✅ 正确！security 必须放在 spring 下面！！！
+  security:
+    jwt:
+      secret: demo-jwt-secret-key-for-spring-security-2026
+      expiration-millis: 7200000
+
 # MyBatis 基础配置
 mybatis:
   configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 强制打印SQL到控制台
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 # MyBatis-Plus 配置
 mybatis-plus:
   configuration:
-    map-underscore-to-camel-case: true # 下划线转驼峰
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印SQL日志
-  mapper-locations: classpath:mapper/*.xml # 若有XML mapper需保留
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
 
-# 关键：logging 配置要和 spring/mybatis-plus 同级，不能嵌套！
+# 日志
 logging:
   level:
-    org.postgresql: DEBUG # PostgreSQL驱动DEBUG（打印SQL执行）
-    org.springframework.jdbc: DEBUG # Spring JDBC交互日志
-    com.example.demo.mapper: DEBUG # Mapper层DEBUG（MyBatis打印SQL）
-    com.example.demo.controller: INFO # 业务层保留INFO
+    org.postgresql: DEBUG
+    org.springframework.jdbc: DEBUG
+    com.example.demo.mapper: DEBUG
+    com.example.demo.controller: INFO
     com.example.demo.service: INFO
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"

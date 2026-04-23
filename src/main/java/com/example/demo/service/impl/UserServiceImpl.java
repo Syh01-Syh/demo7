@@ -8,6 +8,7 @@ import com.example.demo.common.ResultCode;
 import com.example.demo.mapper.UserMapper;
 import com.example.demo.model.dto.UserDTO;
 import com.example.demo.model.entity.User;
+import com.example.demo.security.JwtUtil;
 import com.example.demo.service.UserService;
 import com.example.demo.util.Result;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -287,6 +288,8 @@ public class UserServiceImpl extends ServiceImpl<UserInfoMapper, UserInfo> imple
     private StringRedisTemplate redisTemplate;
 
     private static final String CACHE_KEY_PREFIX = "user:detail:";
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @Override
     public Result<String> register(UserDTO userDTO) {
@@ -325,8 +328,10 @@ public class UserServiceImpl extends ServiceImpl<UserInfoMapper, UserInfo> imple
         }
 
         // 3. 生成Token
-        String token = "Bearer:" + UUID.randomUUID().toString().replace("-", "");
-        return Result.success(token);
+//        String token = "Bearer:" + UUID.randomUUID().toString().replace("-", "");
+//        return Result.success(token);
+        String jwt = jwtUtil.generateToken(userDTO.getUsername());
+        return  Result.success(jwt);
     }
 
     @Override
