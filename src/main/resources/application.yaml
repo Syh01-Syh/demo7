@@ -36,6 +36,8 @@ spring:
     username: postgres
     password: syh041124
 
+
+
   # Redis 配置
   data:
     redis:
@@ -48,6 +50,10 @@ spring:
           max-active: 8
           max-idle: 8
           min-idle: 0
+
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY}
 
   # ✅ 正确！security 必须放在 spring 下面！！！
   security:
